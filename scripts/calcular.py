@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 import jax
+jax.config.update("jax_enable_x64", True)
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 from jax_fem.generate_mesh import Mesh
@@ -25,6 +26,7 @@ class Placa(Plasticity):
 
 def perfil(r):
     """Devuelve la altura del casquete en mm para radios r dentro del disco, en mm."""
+    # Casquete esférico (mm)
     R = 18.0
     return R - np.sqrt(R**2 - r**2)
 
